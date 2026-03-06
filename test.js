@@ -115,11 +115,11 @@
 
 // 
 const util = require("util");
-const { PduImmediateLocationReportRequest, shortenPduObject } = require("./exports");
+const { parsePduFromData, shortenPduObject } = require("./exports");
 util.inspect.defaultOptions.depth = null;
-const testdata = "44 10 00 B4 01 E4 A2 75 00 93 97 42 46 8A CF 12 11 00 2D 00 79 28 9D 40 24 E5 D0 91 A2 B3 C4 80 09 E0 09 0F 11 E1 93 D5 29 56 B1 C7 92 81 C1 54 9E E8 ";
-const parsedImmediateLocationReportRequest = PduImmediateLocationReportRequest.fromData(testdata.split(" ").join(""));
-console.log(parsedImmediateLocationReportRequest.toData(), testdata.split(" ").join(""))
+const testdata = "4E 7B 71 32 04 8C 01 AB 40 3D A4 9C 00 25 AC 7D 2A 51 80 08 00 C4 14 30 80 06 A0 21 C3 10 02 D0 07 92 89 D4 02 4E 5D 09 1A 2B 3C 48 5C A0 10 "
+const parsedImmediateLocationReportRequest = parsePduFromData(testdata);
+console.log(parsedImmediateLocationReportRequest.toData() == testdata.split(" ").join(""))
 const immediateLocationReportRequest = shortenPduObject(parsedImmediateLocationReportRequest);
 console.log(immediateLocationReportRequest)
 

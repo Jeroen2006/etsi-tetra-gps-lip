@@ -374,6 +374,78 @@ function shortenPduObject(pdu) {
     return simplified;
 }
 
+function normalizeHexData(data) {
+    if (typeof data !== "string") {
+        throw new Error("PDU data must be a hexadecimal string.");
+    }
+
+    const normalized = data.replace(/\s+/g, "").toUpperCase();
+    if (normalized.length === 0 || !/^[0-9A-F]+$/.test(normalized)) {
+        throw new Error("Invalid PDU data: expected hexadecimal input.");
+    }
+
+    return normalized;
+}
+
+function parsePduFromData(data) {
+    const normalizedData = normalizeHexData(data);
+    const binaryString = hexToBinaryString(normalizedData);
+
+    if (binaryString.length < 2) {
+        throw new Error("Invalid PDU data: not enough bits for PDU type.");
+    }
+
+    const { pduType } = ElementPduType.fromValue(binaryString.slice(0, 2));
+
+    if (pduType === "SHORT-LOCATION-REPORT") {
+        return PduShortLocationReport.fromData(normalizedData);
+    }
+
+    if (pduType !== "LOCATION-PROTOCOL-PDU-WITH-EXTENSION") {
+        throw new Error(`Unsupported PDU type: ${pduType}`);
+    }
+
+    if (binaryString.length < 7) {
+        throw new Error("Invalid PDU data: not enough bits for extended PDU header.");
+    }
+
+    const { pduTypeExtension } = ElementPduTypeExtension.fromValue(binaryString.slice(2, 6));
+
+    const parseByRequestResponse = (RequestPdu, ResponsePdu) => {
+        const requestResponse = binaryString.slice(6, 7);
+        if (requestResponse === "0") return RequestPdu.fromData(normalizedData);
+        if (requestResponse === "1") return ResponsePdu.fromData(normalizedData);
+        throw new Error(`Invalid request/response flag: ${requestResponse}`);
+    };
+
+    switch (pduTypeExtension) {
+    case "IMMEDIATE-LOCATION-REPORT-REQUEST":
+        return PduImmediateLocationReportRequest.fromData(normalizedData);
+    case "LONG-LOCATION-REPORT":
+        return PduLongLocationReport.fromData(normalizedData);
+    case "LOCATION-REPORT-ACKNOWLEDGEMENT":
+        return PduLocationReportAcknowledgement.fromData(normalizedData);
+    case "BASIC-LOCATION-PARAMETERS-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduBasicLocationParametersRequest, PduBasicLocationParametersResponse);
+    case "ADD-MODIFY-TRIGGER-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduAddModifyTriggerRequest, PduAddModifyTriggerResponse);
+    case "REMOVE-TRIGGER-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduRemoveTriggerRequest, PduRemoveTriggerResponse);
+    case "REPORT-TRIGGER-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduReportTriggersRequest, PduReportTriggersResponse);
+    case "REPORT-BASIC-LOCATION-PARAMETERS-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduReportBasicLocationParametersRequest, PduReportBasicLocationParametersResponse);
+    case "LOCATION-REPORTING-ENABLE-DISABLE-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduLocationReportingEnableDisableRequest, PduLocationReportingEnableDisableResponse);
+    case "LOCATION-REPORTING-TEMPORARY-CONTROL-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduLocationReportingTemporaryControlRequest, PduLocationReportingTemporaryControlResponse);
+    case "BACKLOG-REQUEST-RESPONSE":
+        return parseByRequestResponse(PduBacklogRequest, PduBacklogResponse);
+    default:
+        throw new Error(`Unsupported PDU type extension: ${pduTypeExtension}`);
+    }
+}
+
 module.exports = {
     PduShortLocationReport,
     PduLongLocationReport,
@@ -532,6 +604,7 @@ module.exports = {
     secondsToString,
     convertToDataElements,
     shortenPduObject,
+    parsePduFromData,
     metersToString,
     elements,
 };
