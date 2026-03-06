@@ -11,7 +11,7 @@ const def = {
     "BEST-EFFORT": 7,
 };
 
-class ElementLocationAltitudealtitudeUncertainty extends ElementScaffold {
+class ElementLocationAltitudeUncertainty extends ElementScaffold {
     constructor(altitudeUncertainty) {
         super(1, 3); // 3 bits for altitudeUncertainty
 
@@ -35,7 +35,7 @@ class ElementLocationAltitudealtitudeUncertainty extends ElementScaffold {
             throw new Error('Invalid value for Location Altitude altitudeUncertainty');
         }
 
-        return new ElementLocationAltitudealtitudeUncertainty(value);
+        return new ElementLocationAltitudeUncertainty(value);
     }
 
     static isValid(value) {
@@ -49,4 +49,4 @@ class ElementLocationAltitudealtitudeUncertainty extends ElementScaffold {
     }
 }
 
-module.exports = ElementLocationAltitudealtitudeUncertainty;
+module.exports = ElementLocationAltitudeUncertainty;

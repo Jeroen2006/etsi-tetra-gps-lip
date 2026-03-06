@@ -42,6 +42,9 @@ class PduLocationReportingEnableDisableRequest {
         }
 
         const requestResponseValue = binaryString.slice(6, 7);
+        if (requestResponseValue !== "0") {
+            throw new Error(`Invalid request/response flag for request PDU: ${requestResponseValue}`);
+        }
         const acknowledgementRequestValue = binaryString.slice(7, 8);
         const locationReportingEnableFlagsValue = binaryString.slice(8, 16);
         

@@ -3,7 +3,7 @@ const ElementScaffold = require('./scaffold');
 const def = {
     "RETURN-TO-NORMAL-REPORTING": 0,
     "UNTIL-NEXT-LOCATION-UPDATE": 1,
-    "UNTIL-NEXT-ITSI-ATTATCH": 2,
+    "UNTIL-NEXT-ITSI-ATTACH": 2,
     "UNTIL-NORMAL-REPORTING-NOTIFICATION": 3,
     "10m": 8,
     "20m": 9,
@@ -15,13 +15,19 @@ const def = {
     "NO-TIMEOUT": 15,
 }
 
+const aliases = {
+    "UNTIL-NEXT-ITSI-ATTATCH": "UNTIL-NEXT-ITSI-ATTACH",
+};
+
 class ElementTemporaryControlValidity extends ElementScaffold {
     constructor(temporaryControlValidity){
         super(1, 4);
 
-        if (temporaryControlValidity in def){
-            this.temporaryControlValidity = temporaryControlValidity;
-            this.value = def[temporaryControlValidity];
+        const canonicalTemporaryControlValidity = aliases[temporaryControlValidity] || temporaryControlValidity;
+
+        if (canonicalTemporaryControlValidity in def){
+            this.temporaryControlValidity = canonicalTemporaryControlValidity;
+            this.value = def[canonicalTemporaryControlValidity];
         } else {
             throw new Error(`Invalid Temporary Control Validity: ${temporaryControlValidity}`);
         }

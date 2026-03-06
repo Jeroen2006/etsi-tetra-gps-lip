@@ -8,8 +8,8 @@ const def = {
     "LOCATION-POINT-WITH-ALTITUDE": 4,
     "LOCATION-CIRCLE-WITH-ALTITUDE": 5,
     "LOCATION-ELLIPSE-WITH-ALTITUDE": 6,
-    "LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY": 7,
-    "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY": 8,
+    "LOCATION-CIRCLE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY": 7,
+    "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY": 8,
     "LOCATION-ARC": 9,
     "LOCATION-POINT-AND-POSITION-ERROR": 10,
     "RESERVED-11": 11,
@@ -19,13 +19,20 @@ const def = {
     "LOCATION-SHAPE-EXTENSION": 15,
 };
 
+const aliases = {
+    "LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY": "LOCATION-CIRCLE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY",
+    "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY": "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY",
+};
+
 class ElementLocationShape extends ElementScaffold {
     constructor(locationShape) {
         super(1, 4); // 4 bits
 
-        if (locationShape in def) {
-            this.locationShape = locationShape;
-            this.value = def[locationShape];
+        const canonicalLocationShape = aliases[locationShape] || locationShape;
+
+        if (canonicalLocationShape in def) {
+            this.locationShape = canonicalLocationShape;
+            this.value = def[canonicalLocationShape];
         } else {
             throw new Error(`Invalid Location Shape: ${locationShape}`);
         }

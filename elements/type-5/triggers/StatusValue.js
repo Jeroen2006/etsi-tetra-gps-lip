@@ -2,7 +2,7 @@ const ElementScaffold = require('../../scaffold');
 
 const { binaryToBigInt } = require('../../../utils');
 
-class ElementTriggerStatusValue extends ElementScaffold {
+class ElementStatusValue extends ElementScaffold {
     constructor(statusValue) {
         super(1, 16); 
 
@@ -23,7 +23,7 @@ class ElementTriggerStatusValue extends ElementScaffold {
         const statusValueBits = value.slice(0, 16);
         const statusValue = parseInt(statusValueBits, 2);
 
-        return new ElementTriggerStatusValue(statusValue);
+        return new ElementStatusValue(statusValue);
     }
 
     static getDefinition() {
@@ -31,4 +31,4 @@ class ElementTriggerStatusValue extends ElementScaffold {
     }
 }
 
-module.exports = ElementTriggerStatusValue;
+module.exports = ElementStatusValue;

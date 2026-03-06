@@ -3,8 +3,8 @@ const ElementLocationShape = require('./LocationShape');
 
 const ElementLongitude = require("../Longitude");
 const ElementLatitude = require("../Latitude");
-const ElementHalfMajorAxis = require("./HalfOfMajorAxis");
-const ElementHalfMinorAxis = require("./HalfOfMinorAxis");
+const ElementHalfOfMajorAxis = require("./HalfOfMajorAxis");
+const ElementHalfOfMinorAxis = require("./HalfOfMinorAxis");
 const ElementAngle = require("./Angle");
 const ElementConfidenceLevel = require("./ConfidenceLevel");
 
@@ -17,8 +17,8 @@ class ElementLocationEllipse extends ElementScaffold {
         this.locationShape = new ElementLocationShape("LOCATION-ELLIPSE");
         this.longitude = new ElementLongitude(longitude);
         this.latitude = new ElementLatitude(latitude);
-        this.halfOfMajorAxis = new ElementHalfMajorAxis(halfOfMajorAxis);
-        this.halfOfMinorAxis = new ElementHalfMinorAxis(halfOfMinorAxis);
+        this.halfOfMajorAxis = new ElementHalfOfMajorAxis(halfOfMajorAxis);
+        this.halfOfMinorAxis = new ElementHalfOfMinorAxis(halfOfMinorAxis);
         this.angle = new ElementAngle(angle);
         this.confidenceLevel = new ElementConfidenceLevel(confidenceLevel);
 
@@ -56,8 +56,8 @@ class ElementLocationEllipse extends ElementScaffold {
 
         const { longitude } = ElementLongitude.fromValue(longitudeBits);
         const { latitude } = ElementLatitude.fromValue(latitudeBits);
-        const { halfOfMajorAxis } = ElementHalfMajorAxis.fromValue(halfMajorBits);
-        const { halfOfMinorAxis } = ElementHalfMinorAxis.fromValue(halfMinorBits);
+        const { halfOfMajorAxis } = ElementHalfOfMajorAxis.fromValue(halfMajorBits);
+        const { halfOfMinorAxis } = ElementHalfOfMinorAxis.fromValue(halfMinorBits);
         const { angle } = ElementAngle.fromValue(angleBits);
         const { confidenceLevel } = ElementConfidenceLevel.fromValue(confidenceLevelBits);
 

@@ -3,8 +3,8 @@ const ElementLocationShape = require('./LocationShape');
 
 const ElementLongitude = require("../Longitude");
 const ElementLatitude = require("../Latitude");
-const ElementHalfMajorAxis = require("./HalfOfMajorAxis");
-const ElementHalfMinorAxis = require("./HalfOfMinorAxis");
+const ElementHalfOfMajorAxis = require("./HalfOfMajorAxis");
+const ElementHalfOfMinorAxis = require("./HalfOfMinorAxis");
 const ElementAngle = require("./Angle");
 const ElementLocationAltitude = require("./LocationAltitude");
 const ElementConfidenceLevel = require("./ConfidenceLevel");
@@ -18,8 +18,8 @@ class ElementLocationEllipseWithAltitude extends ElementScaffold {
         this.locationShape = new ElementLocationShape("LOCATION-ELLIPSE-WITH-ALTITUDE");
         this.longitude = new ElementLongitude(longitude);
         this.latitude = new ElementLatitude(latitude);
-        this.halfOfMajorAxis = new ElementHalfMajorAxis(halfOfMajorAxis);
-        this.halfOfMinorAxis = new ElementHalfMinorAxis(halfOfMinorAxis);
+        this.halfOfMajorAxis = new ElementHalfOfMajorAxis(halfOfMajorAxis);
+        this.halfOfMinorAxis = new ElementHalfOfMinorAxis(halfOfMinorAxis);
         this.angle = new ElementAngle(angle);
         this.altitude = new ElementLocationAltitude(altitude);
         this.confidenceLevel = new ElementConfidenceLevel(confidenceLevel);
@@ -60,8 +60,8 @@ class ElementLocationEllipseWithAltitude extends ElementScaffold {
 
         const { longitude } = ElementLongitude.fromValue(longitudeBits);
         const { latitude } = ElementLatitude.fromValue(latitudeBits);
-        const { halfOfMajorAxis } = ElementHalfMajorAxis.fromValue(halfMajorBits);
-        const { halfOfMinorAxis } = ElementHalfMinorAxis.fromValue(halfMinorBits);
+        const { halfOfMajorAxis } = ElementHalfOfMajorAxis.fromValue(halfMajorBits);
+        const { halfOfMinorAxis } = ElementHalfOfMinorAxis.fromValue(halfMinorBits);
         const { angle } = ElementAngle.fromValue(angleBits);
         const { altitude } = ElementLocationAltitude.fromValue(altitudeBits);
         const { confidenceLevel } = ElementConfidenceLevel.fromValue(confidenceLevelBits);

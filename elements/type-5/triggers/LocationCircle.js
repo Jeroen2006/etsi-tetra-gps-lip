@@ -6,7 +6,7 @@ const ElementHorizontalPositionUncertainty = require("../../location-data/Horizo
 
 const { binaryToBigInt } = require("../../../utils");
 
-class ElementTriggerLocationCircle extends ElementScaffold {
+class ElementLocationCircle extends ElementScaffold {
     constructor({ longitude, latitude, horizontalPositionUncertainty }) {
         super(1, 55); // 55 bits total
 
@@ -36,7 +36,7 @@ class ElementTriggerLocationCircle extends ElementScaffold {
         const { latitude } = ElementLatitude.fromValue(latitudeBits);
         const { horizontalPositionUncertainty } = ElementHorizontalPositionUncertainty.fromValue(horizontalPositionUncertaintyBits);
 
-        return new ElementTriggerLocationCircle({
+        return new ElementLocationCircle({
             longitude: longitude,
             latitude: latitude,
             horizontalPositionUncertainty: horizontalPositionUncertainty
@@ -53,4 +53,4 @@ class ElementTriggerLocationCircle extends ElementScaffold {
     }
 }
 
-module.exports = ElementTriggerLocationCircle;
+module.exports = ElementLocationCircle;

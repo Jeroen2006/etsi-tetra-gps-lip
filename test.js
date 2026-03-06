@@ -2,13 +2,13 @@
 // const { convertToDataElements } = require("./utils");
 // ->>>>>> http://pdu.argos.ws/LIP_PDU_Generator/LIP_PDU_Generator.htm 
 
-const ElementType5TemporaryControlParameterDefinition = require("./elements/type-5/Type5TemporaryControlParameterDefinition");
-const PduReportingTempControlRequest = require("./pdu/ReportingTempControlRequest");
-const testdata = "6D 8B 14 32 00 ";
-const reportingTempControlRequest = PduReportingTempControlRequest.fromData(testdata.split(" ").join(""));
+// const ElementType5TemporaryControlParameterDefinition = require("./elements/type-5/Type5TemporaryControlParameterDefinition");
+// const PduReportingTempControlRequest = require("./pdu/ReportingTempControlRequest");
+// const testdata = "6D 8B 14 32 00 ";
+// const reportingTempControlRequest = PduReportingTempControlRequest.fromData(testdata.split(" ").join(""));
 
-console.log(reportingTempControlRequest)
-console.log(reportingTempControlRequest.toData(), testdata.split(" ").join(""));
+// console.log(reportingTempControlRequest)
+// console.log(reportingTempControlRequest.toData(), testdata.split(" ").join(""));
 
 
 // const PduImmediateLocationReportRequest = require("./pdu/ImmediateLocationReportRequest");
@@ -114,11 +114,11 @@ console.log(reportingTempControlRequest.toData(), testdata.split(" ").join(""));
 // console.log(basicLocationParametersRequest)
 
 // 
-// const PduImmediateLocationReportRequest = require("./pdu/ImmediateLocationReportRequest");
-// const testdata = "44 09 0F 10 60 ";
-// const immediateLocationReportRequest = PduImmediateLocationReportRequest.fromData(testdata.split(" ").join(""));
-// console.log(immediateLocationReportRequest.toData(), testdata.split(" ").join(""))
-// console.log(immediateLocationReportRequest.type5Elements)
+const PduImmediateLocationReportRequest = require("./pdu/ImmediateLocationReportRequest");
+const testdata = "44 10 00 B4 01 E4 A2 75 00 93 97 42 46 8A CF 12 11 00 2D 00 79 28 9D 40 24 E5 D0 91 A2 B3 C4 80 09 E0 09 0F 11 E1 93 D5 29 56 B1 C7 92 81 C1 54 9E E8 ";
+const immediateLocationReportRequest = PduImmediateLocationReportRequest.fromData(testdata.split(" ").join(""));
+console.log(immediateLocationReportRequest.toData(), testdata.split(" ").join(""))
+console.log(immediateLocationReportRequest.type5Elements)
 
 
 

@@ -8,7 +8,7 @@ const x = 0.2;
 const B = 5;
 const C = -4;
 
-class ElementHalfMajorAxis extends ElementScaffold {
+class ElementHalfOfMajorAxis extends ElementScaffold {
     constructor(halfOfMajorAxis) {
         if (!isValidEncodedHalfMajorAxis(halfOfMajorAxis)) {
             throw new Error('Invalid encoded value for Half of Major Axis (must be 0–62)');
@@ -27,7 +27,7 @@ class ElementHalfMajorAxis extends ElementScaffold {
             throw new Error('Invalid Half of Major Axis encoded value');
         }
 
-        return new ElementHalfMajorAxis(halfOfMajorAxis);
+        return new ElementHalfOfMajorAxis(halfOfMajorAxis);
     }
 
     static isValid(halfOfMajorAxis) {
@@ -47,7 +47,7 @@ class ElementHalfMajorAxis extends ElementScaffold {
     }
 }
 
-module.exports = ElementHalfMajorAxis;
+module.exports = ElementHalfOfMajorAxis;
 
 // --- Helper validation function ---
 

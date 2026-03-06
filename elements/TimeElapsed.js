@@ -1,19 +1,28 @@
 const ElementScaffold = require('./scaffold');
 
 const def = {
-    "<5s": 0,
-    "<5m": 1,
-    "<30m": 2,
-    "UNKNOWN-OR-NOT-APPLICABLE": 3,
+    "LESS-THAN-5-SECONDS": 0,
+    "LESS-THAN-5-MINUTES": 1,
+    "LESS-THAN-30-MINUTES": 2,
+    "TIME-ELAPSED-UNKNOWN-OR-NOT-APPLICABLE": 3,
 }
+
+const aliases = {
+    "<5s": "LESS-THAN-5-SECONDS",
+    "<5m": "LESS-THAN-5-MINUTES",
+    "<30m": "LESS-THAN-30-MINUTES",
+    "UNKNOWN-OR-NOT-APPLICABLE": "TIME-ELAPSED-UNKNOWN-OR-NOT-APPLICABLE",
+};
 
 class ElementTimeElapsed extends ElementScaffold {
     constructor(timeElapsed){
         super(1, 2);
 
-        if (timeElapsed in def){
-            this.timeElapsed = timeElapsed;
-            this.value = def[timeElapsed];
+        const canonicalTimeElapsed = aliases[timeElapsed] || timeElapsed;
+
+        if (canonicalTimeElapsed in def){
+            this.timeElapsed = canonicalTimeElapsed;
+            this.value = def[canonicalTimeElapsed];
         } else {
             throw new Error(`Invalid Time Elapsed: ${timeElapsed}`);
         }

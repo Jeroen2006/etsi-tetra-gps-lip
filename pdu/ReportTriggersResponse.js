@@ -43,6 +43,9 @@ class PduReportTriggersResponse {
         }
 
         const requestResponseValue = binaryString.slice(6, 7);
+        if (requestResponseValue !== "1") {
+            throw new Error(`Invalid request/response flag for response PDU: ${requestResponseValue}`);
+        }
         const resultCodeValue = binaryString.slice(7, 15);
         const locationReportingEnableFlagsValue = binaryString.slice(15, 23);
         const reportTypeValue = binaryString.slice(23, 25);

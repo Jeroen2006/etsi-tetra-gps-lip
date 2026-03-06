@@ -31,7 +31,7 @@ class ElementMniSsiEsn extends ElementScaffold {
 
         super(1, 48); // 24 + 10 + 14 bits
 
-        this.addressOrIdentificationType = "SSI-MNI-EXTERNAL-SUBSCRIBER-NUMBER";
+        this.addressOrIdentificationType = "MNI-SSI-EXTERNAL-SUBSCRIBER-NUMBER";
         this.esn = esn;
         this.ssi = ssi;
         this.countryCode = countryCode;

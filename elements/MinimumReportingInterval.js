@@ -132,7 +132,7 @@ const lookup = {
     127: "88min",
 };
 
-class ElementMinimumReportingminimumReportingInterval extends ElementScaffold {
+class ElementMinimumReportingInterval extends ElementScaffold {
     constructor(minimumReportingInterval) {
         super(1, 7); // 7 bits
 
@@ -158,7 +158,7 @@ class ElementMinimumReportingminimumReportingInterval extends ElementScaffold {
             throw new Error(`Invalid Minimum Reporting minimumReportingInterval encoded value: ${encodedValue}`);
         }
 
-        return new ElementMinimumReportingminimumReportingInterval(minimumReportingInterval);
+        return new ElementMinimumReportingInterval(minimumReportingInterval);
     }
 
     static isValid(value) {
@@ -171,4 +171,4 @@ class ElementMinimumReportingminimumReportingInterval extends ElementScaffold {
     }
 }
 
-module.exports = ElementMinimumReportingminimumReportingInterval;
+module.exports = ElementMinimumReportingInterval;

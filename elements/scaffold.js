@@ -5,6 +5,7 @@ class ElementScaffold {
     }
 
     toBinary() {
+        if (this.length === 0) return '';
         return this.value.toString(2).padStart(this.length, '0');
     }
 }

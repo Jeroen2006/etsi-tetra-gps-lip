@@ -36,6 +36,9 @@ class PduImmediateLocationReportRequest {
         }
 
         const requestResponse = binaryString.slice(6, 7); //request
+        if (requestResponse !== "0") {
+            throw new Error(`Invalid request/response flag for request PDU: ${requestResponse}`);
+        }
         const reportTypeValue = binaryString.slice(7, 9);
         const { reportType } = ElementReportType.fromValue(reportTypeValue);
         const type5Elements = parseType5Elements(binaryString.slice(9));

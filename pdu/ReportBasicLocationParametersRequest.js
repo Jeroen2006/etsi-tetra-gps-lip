@@ -34,6 +34,9 @@ class PduReportBasicLocationParametersRequest {
         }
 
         const requestResponseValue = binaryString.slice(6, 7);
+        if (requestResponseValue !== "0") {
+            throw new Error(`Invalid request/response flag for request PDU: ${requestResponseValue}`);
+        }
         const requestResponse = requestResponseValue == "1" ? true : false;
 
         const type5Elements = parseType5Elements(binaryString.slice(7));

@@ -1,5 +1,5 @@
 const ElementScaffold = require('../scaffold');
-const ElementTimeType = require('./TimeType'); // using your TimeType class
+const ElementTimeType = require('./TimeType'); // uses TimeType
 
 class ElementTimeOfPosition extends ElementScaffold {
     constructor({ day, hour, minute, second }) {

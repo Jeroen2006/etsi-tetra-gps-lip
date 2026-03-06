@@ -1,7 +1,7 @@
 const ElementScaffold = require('../scaffold');
 
 const def = {
-    "DIRECTION-OF-TRAVEL-AND-ACCURACY": 0,
+    "DIRECTION-OF-TRAVEL-AND-DIRECTION-OF-TRAVEL-ACCURACY": 0,
     "EXTENDED-USER-DEFINED-DATA": 1,
     "HORIZONTAL-POSITION-AND-ACCURACY": 2,
     "HORIZONTAL-VELOCITY-AND-ACCURACY": 3,
@@ -35,16 +35,22 @@ const def = {
     "EXTENDED-TYPE-5-ELEMENT": 31,
 };
 
+const aliases = {
+    "DIRECTION-OF-TRAVEL-AND-ACCURACY": "DIRECTION-OF-TRAVEL-AND-DIRECTION-OF-TRAVEL-ACCURACY",
+};
+
 class ElementType5ElementIdentifier extends ElementScaffold {
     constructor(elementIdentifier) {
         super(1, 5); // 5 bits
 
-        if (!(elementIdentifier in def)) {
+        const canonicalIdentifier = aliases[elementIdentifier] || elementIdentifier;
+
+        if (!(canonicalIdentifier in def)) {
             throw new Error(`Invalid Type 5 Element Identifier: ${elementIdentifier}`);
         }
 
-        this.elementIdentifier = elementIdentifier;
-        this.value = def[elementIdentifier];
+        this.elementIdentifier = canonicalIdentifier;
+        this.value = def[canonicalIdentifier];
     }
 
     static fromValue(value) {

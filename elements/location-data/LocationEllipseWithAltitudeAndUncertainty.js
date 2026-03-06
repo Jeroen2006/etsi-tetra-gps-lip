@@ -3,8 +3,8 @@ const ElementLocationShape = require('./LocationShape');
 
 const ElementLongitude = require("../Longitude");
 const ElementLatitude = require("../Latitude");
-const ElementHalfMajorAxis = require("./HalfOfMajorAxis");
-const ElementHalfMinorAxis = require("./HalfOfMinorAxis");
+const ElementHalfOfMajorAxis = require("./HalfOfMajorAxis");
+const ElementHalfOfMinorAxis = require("./HalfOfMinorAxis");
 const ElementAngle = require("./Angle");
 const ElementLocationAltitude = require("./LocationAltitude");
 const ElementLocationAltitudeUncertainty = require("./LocationAltitudeUncertainty");
@@ -16,11 +16,11 @@ class ElementLocationEllipseWithAltitudeAndUncertainty extends ElementScaffold {
     constructor({ longitude, latitude, halfOfMajorAxis, halfOfMinorAxis, angle, altitude, altitudeUncertainty, confidenceLevel }) {
         super(1, 91); // 87 bits total
 
-        this.locationShape = new ElementLocationShape("LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY");
+        this.locationShape = new ElementLocationShape("LOCATION-ELLIPSE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY");
         this.longitude = new ElementLongitude(longitude);
         this.latitude = new ElementLatitude(latitude);
-        this.halfOfMajorAxis = new ElementHalfMajorAxis(halfOfMajorAxis);
-        this.halfOfMinorAxis = new ElementHalfMinorAxis(halfOfMinorAxis);
+        this.halfOfMajorAxis = new ElementHalfOfMajorAxis(halfOfMajorAxis);
+        this.halfOfMinorAxis = new ElementHalfOfMinorAxis(halfOfMinorAxis);
         this.angle = new ElementAngle(angle);
         this.altitude = new ElementLocationAltitude(altitude);
         this.altitudeUncertainty = new ElementLocationAltitudeUncertainty(altitudeUncertainty);
@@ -58,14 +58,15 @@ class ElementLocationEllipseWithAltitudeAndUncertainty extends ElementScaffold {
 
         // Validate shape
         const { locationShape } = ElementLocationShape.fromValue(locationShapeBits);
-        if (locationShape !== "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY") {
+        if (locationShape !== "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY"
+            && locationShape !== "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY") {
             throw new Error("Invalid location shape type for this element.");
         }
 
         const { longitude } = ElementLongitude.fromValue(longitudeBits);
         const { latitude } = ElementLatitude.fromValue(latitudeBits);
-        const { halfOfMajorAxis } = ElementHalfMajorAxis.fromValue(halfMajorBits);
-        const { halfOfMinorAxis } = ElementHalfMinorAxis.fromValue(halfMinorBits);
+        const { halfOfMajorAxis } = ElementHalfOfMajorAxis.fromValue(halfMajorBits);
+        const { halfOfMinorAxis } = ElementHalfOfMinorAxis.fromValue(halfMinorBits);
         const { angle } = ElementAngle.fromValue(angleBits);
         const { altitude } = ElementLocationAltitude.fromValue(altitudeBits);
         const { altitudeUncertainty } = ElementLocationAltitudeUncertainty.fromValue(altitudeUncertaintyBits);

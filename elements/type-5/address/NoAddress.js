@@ -1,6 +1,6 @@
 const ElementScaffold = require('../../scaffold');
 
-class NoAddress extends ElementScaffold {
+class ElementNoAddress extends ElementScaffold {
     constructor() {
         super(1, 0); // 24 bits
 
@@ -10,8 +10,8 @@ class NoAddress extends ElementScaffold {
     }
 
     static fromValue(value) {
-        return new NoAddress();
+        return new ElementNoAddress();
     }
 }
 
-module.exports = NoAddress;
+module.exports = ElementNoAddress;

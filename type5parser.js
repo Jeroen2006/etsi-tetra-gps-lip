@@ -20,6 +20,12 @@ const ElementType5LocationAltitudeAndLocationAltitudeAccuracy = require('./eleme
 const ElementType5HorizontalVelocityAndHorizontalVelocityAccuracy = require('./elements/type-5/Type5HorizontalVelocityAndHorizontalVelocityAccuracy');
 const ElementType5HorizontalPositionAndHorizontalPositionAccuracy = require('./elements/type-5/Type5HorizontalPositionAndHorizontalPositionAccuracy');
 const ElementType5TemporaryControlParameterDefinition = require('./elements/type-5/Type5TemporaryControlParameterDefinition');
+const ElementType5ExtendedUserDefinedData = require('./elements/type-5/Type5ExtendedUserDefinedData');
+const ElementType5VerticalVelocityAndVerticalVelocityAccuracy = require('./elements/type-5/Type5VerticalVelocityAndVerticalVelocityAccuracy');
+const ElementType5BacklogInformationAvailable = require('./elements/type-5/Type5BacklogInformationAvailable');
+const ElementType5BacklogContinuationState = require('./elements/type-5/Type5BacklogContinuationState');
+const ElementType5ExtendedType5Element = require('./elements/type-5/Type5ExtendedType5Element');
+const ElementType5Unknown = require('./elements/type-5/Type5Unknown');
 
 function parseType5Elements(data){
     const elements = [];
@@ -42,8 +48,7 @@ function parseType5Elements(data){
         if (elementLength <= 63) elementBits = data.slice(11, 11 + elementLength);
 
         if(elementBits.length < elementLength) {
-            console.error(`Element length mismatch: expected ${elementLength}, got ${elementBits.length}`);
-            break;
+            throw new Error(`Element length mismatch: expected ${elementLength}, got ${elementBits.length}`);
         }
 
         var element;
@@ -90,8 +95,12 @@ function parseType5Elements(data){
             case "TRIGGER-REMOVAL":
                 element = ElementType5TriggerRemoval.fromValue(elementBits);
                 break;
+            case "DIRECTION-OF-TRAVEL-AND-DIRECTION-OF-TRAVEL-ACCURACY":
             case "DIRECTION-OF-TRAVEL-AND-ACCURACY":
                 element = ElementType5DirectionOfTravelAndDirectionOfTravelAccuracy.fromValue(elementBits);
+                break;
+            case "EXTENDED-USER-DEFINED-DATA":
+                element = ElementType5ExtendedUserDefinedData.fromValue(elementBits);
                 break;
             case "LOCATION-ALTITUDE-AND-ACCURACY":
                 element = ElementType5LocationAltitudeAndLocationAltitudeAccuracy.fromValue(elementBits);
@@ -102,16 +111,23 @@ function parseType5Elements(data){
             case "HORIZONTAL-POSITION-AND-ACCURACY":
                 element = ElementType5HorizontalPositionAndHorizontalPositionAccuracy.fromValue(elementBits);
                 break;
-            case "EXTENDED-TYPE-5-ELEMENT":
-                // Handle extended type 5 elements here
-                throw new Error("Extended Type 5 Elements are not supported yet.");
+            case "VERTICAL-VELOCITY-AND-ACCURACY":
+                element = ElementType5VerticalVelocityAndVerticalVelocityAccuracy.fromValue(elementBits);
                 break;
-            // case "TEMPORARY-CONTROL-PARAMETER-DEFINITION":
-            //     element = ElementType5TemporaryControlParameterDefinition.fromValue(elementBits);
-            //     break;
+            case "TEMPORARY-CONTROL-PARAMETER-DEFINITION":
+                element = ElementType5TemporaryControlParameterDefinition.fromValue(elementBits);
+                break;
+            case "BACKLOG-INFORMATION-AVAILABLE":
+                element = ElementType5BacklogInformationAvailable.fromValue(elementBits);
+                break;
+            case "BACKLOG-CONTINUATION-STATE":
+                element = ElementType5BacklogContinuationState.fromValue(elementBits);
+                break;
+            case "EXTENDED-TYPE-5-ELEMENT":
+                element = ElementType5ExtendedType5Element.fromValue(elementBits);
+                break;
             default:
-                element = undefined;
-                console.error(`Unsupported element identifier: ${elementIdentifier}`);
+                element = ElementType5Unknown.fromIdentifierAndValue(elementIdentifier, elementBits);
                 break;
         }
 

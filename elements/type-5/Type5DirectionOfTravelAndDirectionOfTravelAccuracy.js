@@ -30,7 +30,7 @@ const defDirectionOfTravelAccuracy = {
 class ElementType5DirectionOfTravelAndDirectionOfTravelAccuracy extends ElementScaffold {
     constructor({ returnValue, requestedRequired, directionOfTravelAccuracyRequested, directionOfTravelAccuracyRequired }) {
         super(5, 0)
-        this.elementIdentifier = new ElementType5ElementIdentifier("DIRECTION-OF-TRAVEL-AND-ACCURACY");
+        this.elementIdentifier = new ElementType5ElementIdentifier("DIRECTION-OF-TRAVEL-AND-DIRECTION-OF-TRAVEL-ACCURACY");
         
         //check if returnValue is valid
         if(!Object.keys(defReturnValue).includes(returnValue)) throw new Error("Invalid returnValue");

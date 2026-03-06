@@ -23,7 +23,7 @@ class ElementTemporaryMinimumReportingDistance extends ElementScaffold {
         this.temporaryMinimumReportingDistanceValue = parseInt(Object.keys(def).find(key => def[key] === temporaryMinimumReportingDistance))
         this.temporaryMinimumReportingDistance = temporaryMinimumReportingDistance;
 
-        const temporaryMinimumReportingDistanceBits = this.temporaryMinimumReportingDistanceValue.toString(2).padStart(4, '0');
+        const temporaryMinimumReportingDistanceBits = this.temporaryMinimumReportingDistanceValue.toString(2).padStart(7, '0');
         this.value = binaryToBigInt(temporaryMinimumReportingDistanceBits);
         this.length = temporaryMinimumReportingDistanceBits.length;
     }

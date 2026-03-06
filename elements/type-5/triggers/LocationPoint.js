@@ -5,7 +5,7 @@ const ElementLatitude = require("../../Latitude");
 
 const { binaryToBigInt } = require("../../../utils");
 
-class ElementTriggerLocationPoint extends ElementScaffold {
+class ElementLocationPoint extends ElementScaffold {
     constructor({ longitude, latitude }) {
         super(1, 49);
 
@@ -31,7 +31,7 @@ class ElementTriggerLocationPoint extends ElementScaffold {
         const { longitude } = ElementLongitude.fromValue(longitudeBits);
         const { latitude } = ElementLatitude.fromValue(latitudeBits);
 
-        return new ElementTriggerLocationPoint({
+        return new ElementLocationPoint({
             longitude: longitude,
             latitude: latitude,
         });
@@ -47,4 +47,4 @@ class ElementTriggerLocationPoint extends ElementScaffold {
     }
 }
 
-module.exports = ElementTriggerLocationPoint;
+module.exports = ElementLocationPoint;

@@ -1,5 +1,5 @@
 const ElementScaffold = require('../scaffold');
-const ElementTimeType = require('./TimeType'); // using your TimeType class
+const ElementTimeType = require('./TimeType'); // uses TimeType
 
 const def = {
     "LESS-THAN-5-SECONDS": 0,
@@ -11,7 +11,7 @@ const def = {
 class ElementTimeElapsed extends ElementScaffold {
     constructor(timeElapsed) {
         if (!Number.isInteger(timeElapsed) || !Object.values(def).includes(timeElapsed)) {
-            throw new Error('Invalid timeElapsed value (must be 0–3)');
+            throw new Error('Invalid timeElapsed value (must be 0-3)');
         }
 
         const timeType = new ElementTimeType('TIME-ELAPSED');

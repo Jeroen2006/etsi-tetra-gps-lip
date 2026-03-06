@@ -4,23 +4,30 @@ const { binaryToBigInt } = require('../../../utils');
 const def = {
     0: "NO-TERMINAL-OR-LOCATION-IDENTIFICATION-AVAILABLE",
     1: "SSI",
-    2: "SSI-MNI",
+    2: "MNI-SSI",
     3: "IPV4",
     4: "IPV6",
     8: "EXTERNAL-SUBSCRIBER-NUMBER",
     9: "SSI-EXTERNAL-SUBSCRIBER-NUMBER",
-    10: "SSI-MNI-EXTERNAL-SUBSCRIBER-NUMBER",
+    10: "MNI-SSI-EXTERNAL-SUBSCRIBER-NUMBER",
     11: "NAME-SERVER-TYPE-NAME",
     12: "NAME-FREE-FORMAT",
+};
+
+const aliases = {
+    "SSI-MNI": "MNI-SSI",
+    "SSI-MNI-EXTERNAL-SUBSCRIBER-NUMBER": "MNI-SSI-EXTERNAL-SUBSCRIBER-NUMBER",
 };
 
 class ElementAddressOrIdentificationType extends ElementScaffold {
     constructor(addressOrIdentificationType) {
         super(1, 4); 
 
-        if(!Object.values(def).includes(addressOrIdentificationType)) throw new Error('Invalid address or identification type value.');
-        this.AddressOrIdentificationTypeValue = parseInt(Object.keys(def).find(key => def[key] === addressOrIdentificationType))
-        this.addressOrIdentificationType = addressOrIdentificationType;
+        const canonicalAddressOrIdentificationType = aliases[addressOrIdentificationType] || addressOrIdentificationType;
+
+        if(!Object.values(def).includes(canonicalAddressOrIdentificationType)) throw new Error('Invalid address or identification type value.');
+        this.AddressOrIdentificationTypeValue = parseInt(Object.keys(def).find(key => def[key] === canonicalAddressOrIdentificationType))
+        this.addressOrIdentificationType = canonicalAddressOrIdentificationType;
 
         const addressOrIdentificationTypeBits = this.AddressOrIdentificationTypeValue.toString(2).padStart(4, '0');
         this.value = binaryToBigInt(addressOrIdentificationTypeBits);

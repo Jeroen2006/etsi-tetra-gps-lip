@@ -1,6 +1,6 @@
 const ElementScaffold = require('../../scaffold');
 
-class ElementTriggerSDSType1Value extends ElementScaffold {
+class ElementSDSType1Value extends ElementScaffold {
     constructor(sdsType1Value) {
         super(1, 16); 
 
@@ -17,7 +17,7 @@ class ElementTriggerSDSType1Value extends ElementScaffold {
         const sdsType1ValueBits = value.slice(0, 16);
         const sdsType1Value = parseInt(sdsType1ValueBits, 2);
 
-        return new ElementTriggerSDSType1Value(sdsType1Value);
+        return new ElementSDSType1Value(sdsType1Value);
     }
 
     static getDefinition() {
@@ -25,4 +25,4 @@ class ElementTriggerSDSType1Value extends ElementScaffold {
     }
 }
 
-module.exports = ElementTriggerSDSType1Value;
+module.exports = ElementSDSType1Value;

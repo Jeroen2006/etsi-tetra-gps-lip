@@ -48,6 +48,9 @@ class PduBasicLocationParametersResponse {
         }
 
         const requestResponse = binaryString.slice(6, 7);
+        if (requestResponse !== "1") {
+            throw new Error(`Invalid request/response flag for response PDU: ${requestResponse}`);
+        }
 
         const resultCodeBits = binaryString.slice(7, 15);
         const { resultCode } = ElementResultCode.fromValue(resultCodeBits);

@@ -122,6 +122,14 @@ class PduLongLocationReport {
         const pduTypeExtensionValue = binaryString.slice(2, 6);
         const { pduTypeExtension } = ElementPduTypeExtension.fromValue(pduTypeExtensionValue);
 
+        if (pduType !== "LOCATION-PROTOCOL-PDU-WITH-EXTENSION") {
+            throw new Error(`Invalid PDU Type: ${pduType}`);
+        }
+
+        if (pduTypeExtension !== "LONG-LOCATION-REPORT") {
+            throw new Error(`Invalid PDU Type Extension: ${pduTypeExtension}`);
+        }
+
         var timeData;
         const timeTypeValue = binaryString.slice(6, 8);
         const { timeType } = ElementTimeType.fromValue(timeTypeValue);
@@ -142,7 +150,8 @@ class PduLongLocationReport {
 
         if(locationShape === "NO-SHAPE"){      
             bitCounter += 4;  
-        } else if(locationShape === "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY"){
+        } else if(locationShape === "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY"
+            || locationShape === "LOCATION-ELLIPSE-WITH-ALTITUDE-AND-UNCERTAINTY"){
             const locationDataValue = binaryString.slice(bitCounter, bitCounter + 91);
             locationData = ElementLocationEllipseWithAltitudeAndUncertainty.fromValue(locationDataValue);
             bitCounter += 91;
@@ -174,7 +183,8 @@ class PduLongLocationReport {
             const locationDataValue = binaryString.slice(bitCounter, bitCounter + 71);
             locationData = ElementLocationCircleWithAltitude.fromValue(locationDataValue);
             bitCounter += 71;
-        } else if (locationShape === "LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY"){
+        } else if (locationShape === "LOCATION-CIRCLE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY"
+            || locationShape === "LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY"){
             const locationDataValue = binaryString.slice(bitCounter, bitCounter + 74);
             locationData = ElementLocationCircleWithAltitudeAndUncertainty.fromValue(locationDataValue);
             bitCounter += 74;

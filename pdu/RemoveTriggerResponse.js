@@ -38,6 +38,9 @@ class PduRemoveTriggerResponse {
         }
 
         const requestResponseValue = binaryString.slice(6, 7);
+        if (requestResponseValue !== "1") {
+            throw new Error(`Invalid request/response flag for response PDU: ${requestResponseValue}`);
+        }
         const resultCodeValue = binaryString.slice(7, 15);
 
         const requestResponse = requestResponseValue == "1" ? true : false;

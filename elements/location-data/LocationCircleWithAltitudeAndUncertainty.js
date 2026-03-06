@@ -13,7 +13,7 @@ class ElementLocationCircleWithAltitudeAndUncertainty extends ElementScaffold {
     constructor({ longitude, latitude, horizontalPositionUncertainty, altitude, altitudeUncertainty }) {
         super(1, 74); // 74 bits total
 
-        this.locationShape = new ElementLocationShape("LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY");
+        this.locationShape = new ElementLocationShape("LOCATION-CIRCLE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY");
         this.longitude = new ElementLongitude(longitude);
         this.latitude = new ElementLatitude(latitude);
         this.horizontalPositionUncertainty = new ElementHorizontalPositionUncertainty(horizontalPositionUncertainty);
@@ -46,7 +46,8 @@ class ElementLocationCircleWithAltitudeAndUncertainty extends ElementScaffold {
 
         // Validate shape
         const { locationShape } = ElementLocationShape.fromValue(locationShapeBits);
-        if (locationShape !== "LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY") {
+        if (locationShape !== "LOCATION-CIRCLE-WITH-ALTITUDE-AND-ALTITUDE-UNCERTAINTY"
+            && locationShape !== "LOCATION-CIRCLE-WITH-ALTITUDE-AND-UNCERTAINTY") {
             throw new Error("Invalid location shape type for this element.");
         }
 
