@@ -269,6 +269,111 @@ const elements = {
     ElementBacklogTriggerSetSelection,
 };
 
+const internalElementKeys = new Set(["length", "type", "value", "binary", "elementLength"]);
+
+function simplifyValue(value, parentKey = null) {
+    if (value === null || value === undefined) {
+        return value;
+    }
+
+    if (Array.isArray(value)) {
+        return value
+            .map(item => simplifyValue(item))
+            .filter(item => item !== undefined);
+    }
+
+    if (typeof value !== "object") {
+        return value;
+    }
+
+    if (value instanceof Date) {
+        return value.toISOString();
+    }
+
+    const output = {};
+    const keys = Object.keys(value);
+    const normalizedKeys = new Set(keys.map(key => key.toLowerCase()));
+
+    for (const key of keys) {
+        if (internalElementKeys.has(key)) {
+            continue;
+        }
+
+        if (key.endsWith("Value")) {
+            const baseKey = key.slice(0, -5);
+            if (normalizedKeys.has(baseKey.toLowerCase())) {
+                continue;
+            }
+        }
+
+        const simplified = simplifyValue(value[key], key);
+        if (simplified !== undefined) {
+            output[key] = simplified;
+        }
+    }
+
+    if (parentKey && Object.prototype.hasOwnProperty.call(output, parentKey) && Object.keys(output).length === 1) {
+        return output[parentKey];
+    }
+
+    return output;
+}
+
+function convertType5ElementsToObject(type5Elements) {
+    const type5 = {};
+
+    for (let i = 0; i < type5Elements.length; i++) {
+        const element = type5Elements[i];
+        if (!element || typeof element !== "object") {
+            continue;
+        }
+
+        const elementIdentifier = typeof element.elementIdentifier === "string"
+            ? element.elementIdentifier
+            : `ELEMENT-${i + 1}`;
+
+        const payload = { ...element };
+        delete payload.elementIdentifier;
+
+        const payloadKeys = Object.keys(payload);
+        let value = true;
+        if (payloadKeys.length === 1) {
+            value = payload[payloadKeys[0]];
+        } else if (payloadKeys.length > 1) {
+            value = payload;
+        }
+
+        if (type5[elementIdentifier] === undefined) {
+            type5[elementIdentifier] = value;
+        } else if (Array.isArray(type5[elementIdentifier])) {
+            type5[elementIdentifier].push(value);
+        } else {
+            type5[elementIdentifier] = [type5[elementIdentifier], value];
+        }
+    }
+
+    return type5;
+}
+
+function shortenPduObject(pdu) {
+    const simplified = simplifyValue(pdu);
+
+    if (!simplified || typeof simplified !== "object" || Array.isArray(simplified)) {
+        return simplified;
+    }
+
+    if (Array.isArray(simplified.type5Elements)) {
+        const type5 = convertType5ElementsToObject(simplified.type5Elements);
+        delete simplified.type5Elements;
+
+        if (Object.keys(type5).length > 0) {
+            simplified.type5 = type5;
+        }
+    }
+
+    return simplified;
+}
+
 module.exports = {
     PduShortLocationReport,
     PduLongLocationReport,
@@ -426,6 +531,7 @@ module.exports = {
     binaryToBigInt,
     secondsToString,
     convertToDataElements,
+    shortenPduObject,
     metersToString,
     elements,
 };
