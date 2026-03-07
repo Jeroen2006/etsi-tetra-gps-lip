@@ -20,7 +20,19 @@ The library focuses on:
 
 ## Quick start
 
-This repository has no external runtime dependencies. You can use it directly with Node.js.
+This library has no external runtime dependencies.
+
+Install from npm:
+
+```bash
+npm install etsi-tetra-gps-lip
+```
+
+```js
+const lip = require("etsi-tetra-gps-lip");
+```
+
+Or use it directly from a clone:
 
 ```bash
 git clone https://github.com/Jeroen2006/etsi-tetra-gps-lip.git

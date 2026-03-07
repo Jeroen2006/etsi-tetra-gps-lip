@@ -1,0 +1,45 @@
+{
+  "name": "etsi-tetra-gps-lip",
+  "version": "1.0.0",
+  "description": "JavaScript implementation of ETSI TETRA Location Information Protocol (LIP) encoding and decoding.",
+  "license": "CC-BY-NC-4.0",
+  "type": "commonjs",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./exports": "./exports.js"
+  },
+  "files": [
+    "index.js",
+    "exports.js",
+    "utils.js",
+    "type5parser.js",
+    "pdu",
+    "elements",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "etsi",
+    "tetra",
+    "lip",
+    "gps",
+    "protocol",
+    "encoder",
+    "decoder"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jeroen2006/etsi-tetra-gps-lip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jeroen2006/etsi-tetra-gps-lip/issues"
+  },
+  "homepage": "https://github.com/Jeroen2006/etsi-tetra-gps-lip#readme",
+  "engines": {
+    "node": ">=14"
+  }
+}
